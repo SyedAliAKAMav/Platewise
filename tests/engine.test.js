@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),P=require('../engine');
+test('recognises food forms and explicitly measured grams',()=>{const r=P.parse('120g tuna in water, 180g sweet potato, 100g avocado, 60g dry rice');assert.deepEqual(r.map(x=>x.id),['tuna','sweet-potato','avocado','rice-dry']);assert.equal(r[3].grams,60);assert.ok(r.every(x=>x.confirmed));});
+test('counted eggs are estimates pending review',()=>{const r=P.parse('3 eggs')[0];assert.equal(r.grams,150);assert.equal(r.confirmed,false);});
+test('space-separated known pantry items are identified',()=>assert.deepEqual(P.parse('avocado tuna cucumber sweet potatoes').map(x=>x.id),['avocado','tuna','cucumber','sweet-potato']));
+test('unknown food is retained rather than guessed',()=>assert.equal(P.parse('mystery stew')[0].id,''));
+test('oil increases energy and fat, not carbs',()=>{const x=P.totals([{id:'oil',grams:13.5}]);assert.equal(x.kcal,119.34);assert.equal(x.fat,13.5);assert.equal(x.carbs,0);});
+test('portion scaling and totals use per 100 g values',()=>{const x=P.totals([{id:'avocado',grams:50},{id:'cucumber',grams:100}]);assert.equal(x.kcal,95);assert.ok(Math.abs(x.fibre-3.85)<1e-9);});
+test('custom nutrition labels work',()=>assert.equal(P.totals([{grams:75,custom:{kcal:200,protein:10,carbs:20,fat:9,fibre:2}}]).kcal,150));
+test('invalid quantities and unknown foods excluded',()=>assert.equal(P.totals([{id:'egg',grams:-3},{id:'unknown',grams:50}]).missing,2));
+test('real recipe match and unused sweet potato',()=>{const r=P.rank(['tuna','avocado','cucumber','sweet-potato'])[0];assert.equal(r.title,'Avocado tuna salad');assert.ok(r.unused.includes('sweet-potato'));assert.ok(r.extrasMissing.includes('onion'));assert.equal(r.score,1);});
+test('recipe results use only curated source links',()=>assert.ok(P.recipes.every(r=>/^https:\/\/(natashaskitchen\.com|www\.bbcgoodfood\.com)\//.test(r.url))));
