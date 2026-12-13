@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.log
+*.sqlite*
+*.db
+.DS_Store
+platewise-food-log.json
