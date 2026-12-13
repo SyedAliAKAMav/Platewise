@@ -6,3 +6,8 @@ node_modules/
 *.db
 .DS_Store
 platewise-food-log.json
+
+__pycache__/
+.venv/
+data/
+*.sqlite3*
