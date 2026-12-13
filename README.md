@@ -8,6 +8,19 @@ A mobile-first meal tracker that turns food descriptions into editable ingredien
 
 The original downloadable project archive contains the dashboard, meal review and recipe finder screenshots. Binary screenshot uploads are not included in this repository yet.
 
+## Technology stack
+
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Frontend | JavaScript, HTML5, CSS3 | Meal review, responsive UI, offline calculation and recipe matching |
+| API gateway | Node.js | Local HTTP routing and optional vision-provider integration |
+| Nutrition service | Python, FastAPI, Pydantic | Typed REST requests, validation and deterministic nutrient calculations |
+| Database | SQL, SQLite | 41 reference foods, constrained schema and parameterized queries |
+| AI integration | OpenAI Vision API | Optional, consent-based ingredient suggestions |
+| Testing | Node.js test runner, Python unittest | Unit, API and database coverage |
+
+The Python/SQLite calculation is available through **Check with Python + SQL** when both local services are running. The offline demo remains usable without a backend. No React dependency or production AI accuracy claim is included.
+
 ## Features
 
 - Text-based ingredient matching and editable weights, with 41 generic food references including separate cooked/dry rice and water/oil-packed tuna entries.
