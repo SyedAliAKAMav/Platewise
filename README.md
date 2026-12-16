@@ -2,7 +2,7 @@
 
 **Know your plate. Make it yours.**
 
-A mobile-first meal tracker that turns food descriptions into editable ingredient estimates, asks about cooking oils and extras, and finds published recipes from ingredients already in your kitchen.
+A mobile-first meal tracker that turns food descriptions into editable ingredient estimates, asks about cooking oils and extras, and finds published recipes from ingredients already in your kitchen. Inspired by CalAi, probably i'm gonna make it a commercial product but for now it's cool.
 
 [Explore the standalone demo](demo.html)
 
@@ -59,9 +59,9 @@ API reference: https://developers.openai.com/api/docs/guides/images-vision
 
 ## Nutrition and recipe data
 
-Nutrition values are small, manually curated, rounded generic prototype estimates, informed by common USDA food-composition references. They are not a comprehensive imported or individually verified USDA dataset. Food form, brand, preparation and carbohydrate/fibre reporting conventions can differ; replace values with packaging data when available. Calories are calculated from each food's reference kcal per 100 g, not by asking a language model to guess calories. The app does not provide dietary goals or clinical recommendations.
+Nutrition values are small, manually curated, rounded generic prototype estimates, informed by common USDA food-composition references. They are not a comprehensive imported or individually verified USDA dataset. Food form, brand, preparation and carbohydrate/fibre reporting conventions can differ; replace values with packaging data when available. Calories are calculated from each food's reference kcal per 100 g, not by asking a language model to guess calories. The app does not provide dietary goals or clinical recommendations. It's just a practical approach how it would actually work. 
 
-Reference: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central, https://fdc.nal.usda.gov/ (consulted December 2026). The recipe index links to ten actual published recipes from Natasha's Kitchen and Good Food; only titles, small ingredient indexes and original matching notes are included. The original publishers own their respective content.
+Reference: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central, https://fdc.nal.usda.gov/ (consulted December 2026). The recipe index links to ten actual published recipes from Natasha's Kitchen and Good Food(you can add your own favourite); only titles, small ingredient indexes and original matching notes are included. The original publishers own their respective content.
 
 ## Full-stack architecture
 
